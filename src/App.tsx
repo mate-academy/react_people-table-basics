@@ -16,7 +16,8 @@ export const App = () => {
   const location = useLocation();
 
   const isHome = location.pathname === '/';
-  const isPeoplePage = location.pathname.startsWith('/people');
+  const isPeoplePage =
+    location.pathname.startsWith('/people/') || location.pathname === '/people';
 
   return (
     <div data-cy="app">
