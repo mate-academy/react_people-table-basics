@@ -1,7 +1,4 @@
-
-
 export function Nav() {
-
   return (
     <nav
       data-cy="nav"
@@ -24,5 +21,5 @@ export function Nav() {
         </div>
       </div>
     </nav>
-  )
+  );
 }
