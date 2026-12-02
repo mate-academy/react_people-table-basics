@@ -1,4 +1,4 @@
-import { Nav } from './components/Loader/Nav';
+import { Nav } from './components/Loader/NavBar';
 import { Container } from './components/Loader/Container';
 
 // import { NavLink, Routes, Route } from 'react-router-dom';

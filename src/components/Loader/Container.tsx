@@ -1,6 +1,7 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 
-import { Table } from './Table';
+import { PeoplePage } from './PeoplePage';
+import { NotFoundPage } from './NotFoundPage';
 
 export function Container() {
   return (
@@ -8,9 +9,12 @@ export function Container() {
       <Routes>
         <Route path="/" element={<h1>Home Page</h1>} />
 
-        <Route path="/people" element={<Table />} />
+        <Route path="/people" element={<PeoplePage />} />
+        <Route path="/people/:slug" element={<PeoplePage />} />
 
-        <Route path="*" element={<h1>Page not found</h1>} />
+        <Route path="*" element={<NotFoundPage />} />
+
+        <Route path="/home" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
   );
