@@ -30,7 +30,7 @@ export function PeoplePage() {
 
   return (
     <>
-      <h1>People Page</h1>
+      <h1 className="title">People Page</h1>
 
       {isLoading && <Loader />}
 
