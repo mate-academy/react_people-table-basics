@@ -55,22 +55,20 @@ export function PeopleTable({ people }: Props) {
                     <td>{person.born}</td>
                     <td>{person.died}</td>
                     <td>
-                      {person.motherName === '' ? (
-                        '-'
-                      ) : mother ? (
-                        <PersonLink person={mother} />
-                      ) : (
-                        person.motherName
-                      )}
+                      <td>
+                        {!person.motherName
+                          ? '-'
+                          : mother
+                            ? <PersonLink person={mother} />
+                            : person.motherName}
+                      </td>
                     </td>
                     <td>
-                      {person.fatherName === '' ? (
-                        '-'
-                      ) : father ? (
-                        <PersonLink person={father} />
-                      ) : (
-                        person.fatherName
-                      )}
+                       {!person.fatherName
+                          ? '-'
+                          : father
+                            ? <PersonLink person={father} />
+                            : person.fatherName}
                     </td>
                   </tr>
                 );
