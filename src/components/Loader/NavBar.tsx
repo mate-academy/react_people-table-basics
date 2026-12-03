@@ -12,7 +12,6 @@ export function Nav() {
       <div className="container">
         <div className="navbar-brand">
           <NavLink
-            end
             className={({ isActive }) =>
               cn('navbar-item', {
                 'has-background-grey-lighter': isActive,
@@ -24,7 +23,6 @@ export function Nav() {
           </NavLink>
 
           <NavLink
-            end
             className={({ isActive }) =>
               cn('navbar-item', {
                 'has-background-grey-lighter': isActive,
