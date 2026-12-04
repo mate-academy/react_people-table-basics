@@ -1,5 +1,6 @@
 import React from 'react';
 import { Person } from '../../types';
+import { PersonLink } from '../PersonLink/PersonLink';
 
 interface Props {
   people: Person;
@@ -11,48 +12,25 @@ export const PeopleObj: React.FC<Props> = ({
   people,
   classChecker,
   findParent,
-}) => (
-  <tr data-cy="person" className={classChecker(people.slug)}>
-    <td>
-      <a
-        href={`#/people/${people.slug}`}
-        className={people.sex === 'f' ? 'has-text-danger' : ''}
-      >
-        {people.name}
-      </a>
-    </td>
+}) => {
+  const mother = people.motherName ? findParent(people.motherName) : undefined;
+  const father = people.fatherName ? findParent(people.fatherName) : undefined;
 
-    <td>{people.sex}</td>
-    <td>{people.born}</td>
-    <td>{people.died}</td>
-    <td>
-      {people.motherName ? (
-        findParent(people.motherName) ? (
-          <a
-            className="has-text-danger"
-            href={`#/people/${findParent(people.motherName)?.slug}`}
-          >
-            {people.motherName}
-          </a>
-        ) : (
-          people.motherName
-        )
-      ) : (
-        '-'
-      )}
-    </td>
-    <td>
-      {people.fatherName ? (
-        findParent(people.fatherName) ? (
-          <a href={`#/people/${findParent(people.fatherName)?.slug}`}>
-            {people.fatherName}
-          </a>
-        ) : (
-          people.fatherName
-        )
-      ) : (
-        '-'
-      )}
-    </td>
-  </tr>
-);
+  return (
+    <tr data-cy="person" className={classChecker(people.slug)}>
+      <td>
+        <PersonLink people={people} />
+      </td>
+
+      <td>{people.sex}</td>
+      <td>{people.born}</td>
+      <td>{people.died}</td>
+      <td>
+        {mother ? <PersonLink people={mother} /> : people.motherName || '-'}
+      </td>
+      <td>
+        {father ? <PersonLink people={father} /> : people.fatherName || '-'}
+      </td>
+    </tr>
+  );
+};

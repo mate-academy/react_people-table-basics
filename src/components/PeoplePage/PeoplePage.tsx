@@ -11,7 +11,7 @@ export const PeoplePage: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
 
   const { slug } = useParams();
-  const findParent = (parentName: string) => {
+  const findParent = (parentName: string): Person | undefined => {
     return peoples.find(person => person.name === parentName);
   };
 
