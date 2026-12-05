@@ -2,14 +2,14 @@ import React from 'react';
 import { Person } from '../../types';
 
 interface Props {
-  people: Person;
+  person: Person;
 }
 
-export const PersonLink: React.FC<Props> = ({ people }) => (
+export const PersonLink: React.FC<Props> = ({ person }) => (
   <a
-    className={people.sex === 'f' ? 'has-text-danger' : ''}
-    href={`#/people/${people.slug}`}
+    className={person.sex === 'f' ? 'has-text-danger' : ''}
+    href={`#/people/${person.slug}`}
   >
-    {people.name}
+    {person.name}
   </a>
 );

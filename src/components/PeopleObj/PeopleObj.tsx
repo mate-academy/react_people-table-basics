@@ -19,17 +19,17 @@ export const PeopleObj: React.FC<Props> = ({
   return (
     <tr data-cy="person" className={classChecker(people.slug)}>
       <td>
-        <PersonLink people={people} />
+        <PersonLink person={people} />
       </td>
 
       <td>{people.sex}</td>
       <td>{people.born}</td>
       <td>{people.died}</td>
       <td>
-        {mother ? <PersonLink people={mother} /> : people.motherName || '-'}
+        {mother ? <PersonLink person={mother} /> : people.motherName || '-'}
       </td>
       <td>
-        {father ? <PersonLink people={father} /> : people.fatherName || '-'}
+        {father ? <PersonLink person={father} /> : people.fatherName || '-'}
       </td>
     </tr>
   );
