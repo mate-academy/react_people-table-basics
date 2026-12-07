@@ -1,23 +1,11 @@
 import React from 'react';
 import { Loader } from './Loader';
-import { Person } from '../types';
 import { ErrorMessage } from '../types/ErrorMessage';
-import { PersonLink } from './PersonLink';
-import { useParams } from 'react-router-dom';
-import classNames from 'classnames';
+import { PeopleTable } from './PeopleTable';
+import { usePeople } from '../hooks/usePeople';
 
-type Props = {
-  people: Person[];
-  loading: boolean;
-  errorMessage: string;
-};
-
-export const PeoplePage: React.FC<Props> = ({
-  people,
-  loading,
-  errorMessage,
-}) => {
-  const { slug } = useParams<{ slug: string }>();
+export const PeoplePage: React.FC = () => {
+  const { people, loading, errorMessage } = usePeople();
 
   return (
     <div data-cy="peoplePage">
@@ -39,70 +27,7 @@ export const PeoplePage: React.FC<Props> = ({
               </p>
             )
           ) : (
-            <table
-              data-cy="peopleTable"
-              className="table is-striped is-hoverable is-narrow is-fullwidth"
-            >
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Sex</th>
-                  <th>Born</th>
-                  <th>Died</th>
-                  <th>Mother</th>
-                  <th>Father</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {people.map(person => {
-                  const mother = people.find(p => p.name === person.motherName);
-                  const father = people.find(p => p.name === person.fatherName);
-
-                  return (
-                    <tr
-                      key={person.slug}
-                      data-cy="person"
-                      className={classNames({
-                        'has-background-warning': person.slug === slug,
-                      })}
-                    >
-                      <td>
-                        <PersonLink person={person} allPeople={people} />
-                      </td>
-
-                      <td>{person.sex}</td>
-                      <td>{person.born}</td>
-                      <td>{person.died}</td>
-
-                      <td>
-                        {person.motherName ? (
-                          mother ? (
-                            <PersonLink person={mother} allPeople={people} />
-                          ) : (
-                            person.motherName
-                          )
-                        ) : (
-                          '-'
-                        )}
-                      </td>
-
-                      <td>
-                        {person.fatherName ? (
-                          father ? (
-                            <PersonLink person={father} allPeople={people} />
-                          ) : (
-                            person.fatherName
-                          )
-                        ) : (
-                          '-'
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <PeopleTable people={people} />
           )}
         </div>
       </div>

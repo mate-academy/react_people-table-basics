@@ -8,7 +8,7 @@ type Props = {
 };
 
 export const PersonLink: React.FC<Props> = ({ person, allPeople }) => {
-  const isPersonInList = allPeople.some(p => p.slug === person.slug);
+  const isPersonInList = allPeople.some(p => p.name === person.name);
   const className = classNames({ 'has-text-danger': person.sex === 'f' });
 
   return isPersonInList ? (
