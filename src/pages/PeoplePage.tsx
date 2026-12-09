@@ -29,25 +29,17 @@ export const PeoplePage = () => {
           {loading && <Loader />}
 
           {error && (
-            <p
-              data-cy="peopleLoadingError"
-              className="has-text-danger"
-            >
+            <p data-cy="peopleLoadingError" className="has-text-danger">
               Something went wrong
             </p>
           )}
 
           {!loading && !error && people.length === 0 && (
-            <p data-cy="noPeopleMessage">
-              There are no people on the server
-            </p>
+            <p data-cy="noPeopleMessage">There are no people on the server</p>
           )}
 
           {!loading && !error && people.length > 0 && (
-            <PeopleTable
-              people={people}
-              selectedPersonSlug={slug}
-            />
+            <PeopleTable people={people} selectedPersonSlug={slug} />
           )}
         </div>
       </div>
