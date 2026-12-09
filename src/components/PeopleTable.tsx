@@ -6,10 +6,7 @@ type Props = {
   selectedPersonSlug?: string;
 };
 
-export const PeopleTable = ({
-  people,
-  selectedPersonSlug,
-}: Props) => {
+export const PeopleTable = ({ people, selectedPersonSlug }: Props) => {
   const findPerson = (name: string | null) => {
     return people.find(person => person.name === name);
   };
@@ -36,9 +33,7 @@ export const PeopleTable = ({
             key={person.slug}
             data-cy="person"
             className={
-              person.slug === selectedPersonSlug
-                ? 'has-background-warning'
-                : ''
+              person.slug === selectedPersonSlug ? 'has-background-warning' : ''
             }
           >
             <td>
