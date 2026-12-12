@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom';
-
 import { Person } from '../../types/Person';
+import { PersonLink } from '../PersonLink/PersonLink';
 
 type Props = {
   people: Person[];
@@ -19,14 +18,7 @@ export const PeopleTable = ({ people, selectedSlug }: Props) => {
       return name;
     }
 
-    return (
-      <Link
-        to={`/people/${person.slug}`}
-        className={person.sex === 'f' ? 'has-text-danger' : ''}
-      >
-        {name}
-      </Link>
-    );
+    return <PersonLink person={person} />;
   };
 
   return (
@@ -54,7 +46,9 @@ export const PeopleTable = ({ people, selectedSlug }: Props) => {
               person.slug === selectedSlug ? 'has-background-warning' : ''
             }
           >
-            <td>{getPersonLink(person.name)}</td>
+            <td>
+              <PersonLink person={person} />
+            </td>
             <td>{person.sex}</td>
             <td>{person.born}</td>
             <td>{person.died}</td>
