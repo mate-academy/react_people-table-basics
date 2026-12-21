@@ -20,7 +20,7 @@ export const Navbar: React.FC = () => {
             return (
               <Link
                 key={index}
-                to={link === 'Home' ? '.' : `${link.toLowerCase()}`}
+                to={link === 'Home' ? '/' : `/${link.toLowerCase()}`}
                 className={cn('navbar-item', {
                   'has-background-grey-lighter':
                     pathname.startsWith(`/${link.toLowerCase()}`) ||
