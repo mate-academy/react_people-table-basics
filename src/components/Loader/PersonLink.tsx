@@ -11,10 +11,10 @@ export const PersonLink: React.FC<Props> = ({ person }) => {
   return (
     <Link
       className={cn({
-        'has-text-danger':
-          (!person.motherName && !person.fatherName) || person.sex === 'f',
+        'has-text-danger': person.sex === 'f',
       })}
-      to={`./${person.slug}`}
+      to={`/people/${person.slug}`}
+      relative="path"
     >
       {person.name}
     </Link>
