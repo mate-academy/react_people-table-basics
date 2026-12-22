@@ -23,7 +23,8 @@ export const Navbar: React.FC = () => {
                 to={link === 'Home' ? '/' : `/${link.toLowerCase()}`}
                 className={cn('navbar-item', {
                   'has-background-grey-lighter':
-                    pathname.startsWith(`/${link.toLowerCase()}`) ||
+                    pathname.startsWith(`/${link.toLowerCase()}/`) ||
+                    pathname === `/${link.toLowerCase()}` ||
                     (pathname === '/' && link === 'Home'),
                 })}
               >
