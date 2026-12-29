@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Person } from '../../src/types/Person';
+import { Person } from '../types/Person';
 
 export const usePeople = () => {
   const [isLoading, setIsLoading] = useState(true);
