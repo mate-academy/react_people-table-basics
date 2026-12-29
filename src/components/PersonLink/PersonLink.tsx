@@ -11,6 +11,8 @@ export const PersonLink: React.FC<Props> = ({ person }) => {
     <Link
       className={classNames({ 'has-text-danger': person.sex === 'f' })}
       to={`/people/${person.slug}`}
-    >{ person.name }</Link>
+    >
+      {person.name}
+    </Link>
   );
-}
+};

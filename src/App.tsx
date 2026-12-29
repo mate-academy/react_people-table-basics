@@ -1,5 +1,4 @@
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
-import { Loader } from './components/Loader';
 
 import './App.scss';
 import { HomePage } from './components/HomePage/HomePage';
