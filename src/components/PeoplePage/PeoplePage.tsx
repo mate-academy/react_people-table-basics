@@ -1,25 +1,11 @@
-import { useState, useEffect } from 'react';
-import { Person } from '../../types/Person';
 import { Loader } from '../Loader';
 import { PeopleTable } from '../PeopleTable/PeopleTable';
 import { useParams } from 'react-router-dom';
+import { usePeople } from '../../hooks/usePeople';
 
 export const PeoplePage = () => {
   const { slug } = useParams();
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasError, setHasError] = useState(false);
-  const [people, setPeople] = useState<Person[]>([]);
-
-  useEffect(() => {
-    fetch('https://mate-academy.github.io/react_people-table/api/people.json')
-      .then(response => response.json())
-      .then(data => {
-        setPeople(data);
-        setIsLoading(false);
-      })
-      .catch(() => setHasError(true))
-      .finally(() => setIsLoading(false));
-  }, []);
+  const { people, isLoading, hasError } = usePeople();
 
   return (
     <>
