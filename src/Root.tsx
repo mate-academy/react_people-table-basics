@@ -1,9 +1,9 @@
 import { HashRouter, Navigate } from 'react-router-dom';
 import { Routes, Route } from 'react-router-dom';
 import { HomePage } from './pages/HomePage';
-import { NotFoundPages } from './pages/NotFoundPage';
 import { PeoplePage } from './pages/PeoplePage';
 import { App } from './App';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 export const Root = () => (
   <HashRouter>
@@ -17,7 +17,7 @@ export const Root = () => (
           <Route path=":slug" element={<PeoplePage />} />
         </Route>
 
-        <Route path="*" element={<NotFoundPages />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   </HashRouter>
